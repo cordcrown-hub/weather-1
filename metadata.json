@@ -1,0 +1,6 @@
+{
+  "name": "오늘의 날씨",
+  "description": "WeatherAPI를 활용하여 현재 날씨 및 예보를 실시간으로 확인하는 깔끔하고 모던한 날씨 웹앱",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

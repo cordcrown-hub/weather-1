@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-float-1: float1 14s ease-in-out infinite;
+  --animate-float-2: float2 18s ease-in-out infinite;
+  --animate-float-3: float3 16s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 12s linear infinite;
+
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+    50% { transform: translateY(-35px) scale(1.15) rotate(15deg); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+    50% { transform: translateY(40px) scale(0.9) rotate(-15deg); }
+  }
+  @keyframes float3 {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0) scale(1); }
+    50% { transform: translate(-50%, -50%) translateY(-25px) scale(1.18); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* Base scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Premium glassmorphic glass panels - High Fidelity */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 2px 0 rgba(255, 255, 255, 0.1);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-accent {
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 12px 40px 0 rgba(0, 0, 0, 0.06),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 2px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Deep glass input field */
+.glass-input {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 
+    0 0 0 4px rgba(255, 255, 255, 0.15),
+    inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* Dark mode overrides for glass panels */
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 12px 40px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 0px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.dark .glass-panel-accent {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 16px 48px 0 rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.dark .glass-input {
+  background: rgba(15, 23, 42, 0.4);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.dark .glass-input:focus {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 0 0 4px rgba(255, 255, 255, 0.05),
+    inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Glassmorphism Button styling */
+.glass-btn {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.03),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.06),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+}
+.glass-btn:active {
+  transform: translateY(1px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dark .glass-btn {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0px 0 rgba(255, 255, 255, 0.08);
+}
+.dark .glass-btn:hover {
+  background: rgba(30, 41, 59, 0.65);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* LEGO TOYBOX SPECIFIC STYLES */
+.lego-card {
+  background: #ffffff;
+  border: 4px solid #0f172a;
+  box-shadow: 6px 6px 0px 0px #0f172a;
+  border-radius: 1.5rem;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.lego-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #0f172a;
+}
+
+.dark .lego-card {
+  background: #1e293b;
+  border: 4px solid #f8fafc;
+  box-shadow: 6px 6px 0px 0px #f8fafc;
+}
+.dark .lego-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #f8fafc;
+}
+
+/* 3D Lego Baseplate Page Background Stud Pattern */
+.lego-page-background {
+  position: relative;
+  overflow-x: hidden;
+  background-size: auto;
+  transition: background-color 1s ease-in-out;
+}
+
+.lego-page-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    /* Highlight/Reflection circle on the top-left of each stud */
+    radial-gradient(circle at 10px 10px, rgba(255, 255, 255, 0.16) 1.5px, transparent 2.5px),
+    /* Dark drop shadow for 3D depth of each stud */
+    radial-gradient(circle at 14px 14px, rgba(0, 0, 0, 0.25) 2px, transparent 4px),
+    /* Main body circle of the lego stud */
+    radial-gradient(circle at 12px 12px, rgba(0, 0, 0, 0.1) 5.5px, transparent 6.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 1;
+}
+
+/* Lego Stud Header Effect */
+.lego-studs {
+  position: relative;
+  overflow: visible;
+}
+.lego-studs::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 10%;
+  right: 10%;
+  height: 12px;
+  background-image: radial-gradient(circle, #0f172a 40%, transparent 45%);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+.dark .lego-studs::before {
+  background-image: radial-gradient(circle, #f8fafc 40%, transparent 45%);
+}
+
+.lego-btn-primary {
+  background: #facc15; /* Lego Yellow */
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px 0px #0f172a;
+  border-radius: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: all 0.1s ease;
+}
+.lego-btn-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #0f172a;
+  background: #fde047;
+}
+.lego-btn-primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px #0f172a;
+}
+
+.lego-btn-red {
+  background: #ef4444; /* Lego Red */
+  color: #ffffff;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px 0px #0f172a;
+  border-radius: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: all 0.1s ease;
+}
+.lego-btn-red:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #0f172a;
+  background: #f87171;
+}
+.lego-btn-red:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px #0f172a;
+}
+
+.lego-btn-blue {
+  background: #3b82f6; /* Lego Blue */
+  color: #ffffff;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px 0px #0f172a;
+  border-radius: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: all 0.1s ease;
+}
+.lego-btn-blue:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #0f172a;
+  background: #60a5fa;
+}
+.lego-btn-blue:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px #0f172a;
+}
+
+.lego-btn-green {
+  background: #22c55e; /* Lego Green */
+  color: #ffffff;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px 0px #0f172a;
+  border-radius: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: all 0.1s ease;
+}
+.lego-btn-green:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #0f172a;
+  background: #4ade80;
+}
+.lego-btn-green:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px #0f172a;
+}
+
+.lego-btn-black {
+  background: #1e293b;
+  color: #ffffff;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px 0px #0f172a;
+  border-radius: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: all 0.1s ease;
+}
+.lego-btn-black:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #0f172a;
+  background: #334155;
+}
+.lego-btn-black:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px #0f172a;
+}
+
+.lego-border {
+  border: 4px solid #0f172a;
+}
+.dark .lego-border {
+  border: 4px solid #f8fafc;
+}
+
+/* Bubble speech pointer */
+.lego-speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 24px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: #facc15 transparent transparent #facc15;
+}
+
